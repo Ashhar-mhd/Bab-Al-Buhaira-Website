@@ -16,7 +16,10 @@
   };
 
   var lang = "en";
-  try { var saved = localStorage.getItem(KEY); if (saved === "ar") lang = saved; } catch (e) {}
+  /* Pages with data-fixed-lang (index.html = English, ar/index.html = Arabic) always show that language. */
+  var FIXED = document.documentElement.getAttribute("data-fixed-lang");
+  if (FIXED) lang = FIXED === "ar" ? "ar" : "en";
+  else { try { var saved = localStorage.getItem(KEY); if (saved === "ar") lang = saved; } catch (e) {} }
 
   var ATTRS = ["placeholder", "aria-label", "title"];
   var busy = false;
@@ -101,7 +104,7 @@
   }
   function setLang(l) {
     lang = l === "ar" ? l : "en";
-    try { localStorage.setItem(KEY, lang); } catch (e) {}
+    if (!FIXED) { try { localStorage.setItem(KEY, lang); } catch (e) {} }
     apply();
     document.dispatchEvent(new CustomEvent("bab:lang", { detail: lang }));
   }

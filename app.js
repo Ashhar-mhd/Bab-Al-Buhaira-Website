@@ -2,6 +2,12 @@
 
 var WA_NUMBER = "971544221615";
 
+/* On the Arabic homepage (ar/index.html) link to the Arabic page if it exists, else to the English one. */
+function pageHref(p) {
+  if (document.documentElement.getAttribute("data-fixed-lang") !== "ar") return p;
+  return (window.BAB_AR_PAGES || []).indexOf(p) > -1 ? p : "../" + p;
+}
+
 var GUIDE = [
   {
     id: "family", calc: "family", name: "Family visa", short: "Spouse, children, parents",
@@ -114,7 +120,7 @@ SERVICES.forEach(function (s, i) {
       "<h3><button type=\"button\" class=\"svc-toggle\" aria-expanded=\"false\" aria-controls=\"svc-b" + i + "\">" + esc(s.t) +
         "<span class=\"svc-chev\" aria-hidden=\"true\"></span></button></h3>" +
       "<p class=\"svc-desc\">" + esc(s.d) + "</p>" +
-      "<a class=\"svc-more\" href=\"" + s.p + "\">View details</a>" +
+      "<a class=\"svc-more\" href=\"" + pageHref(s.p) + "\">View details</a>" +
     "</div>" +
     "<div class=\"svc-body\" id=\"svc-b" + i + "\"><div class=\"svc-inner\">" +
       "<ul>" + s.items.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" +
