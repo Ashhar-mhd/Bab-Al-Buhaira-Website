@@ -623,3 +623,6 @@ html, body { overflow-x: clip; }
 .pay-chips li { padding: 8px 16px; border: 1.5px solid var(--line); border-radius: 999px; background: var(--surface, var(--bg)); font-weight: 600; color: var(--ink); }
 .pay-chips li.pay-top { border-color: var(--gold); }
 .pay-note { color: var(--ink-2); max-width: 62ch; margin: 0 0 18px; }
+.pay-links { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; }
+.pay-line { border: 1.5px solid var(--line); color: var(--ink); background: transparent; }
+.pay-line:hover { border-color: var(--gold); }
