@@ -617,3 +617,9 @@ section[id] { scroll-margin-top: calc(20px - clamp(56px, 8vw, 96px)); }
 /* Phone menu safety net: wrap links onto a second row and never let the page scroll sideways. */
 @media (max-width: 860px) { .nav { flex-wrap: wrap; row-gap: 6px; } }
 html, body { overflow-x: clip; }
+
+/* Payment options band (homepage) */
+.pay-chips { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; margin: 0 0 18px; padding: 0; }
+.pay-chips li { padding: 8px 16px; border: 1.5px solid var(--line); border-radius: 999px; background: var(--surface, var(--bg)); font-weight: 600; color: var(--ink); }
+.pay-chips li.pay-top { border-color: var(--gold); }
+.pay-note { color: var(--ink-2); max-width: 62ch; margin: 0 0 18px; }
