@@ -63,6 +63,8 @@
 <link rel="icon" type="image/png" sizes="192x192" href="assets/fav-192.png">
 <link rel="icon" type="image/png" sizes="48x48" href="assets/fav-48.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Bab Al Buhaira">
 <meta name="theme-color" content="#142a5c">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -788,5 +790,6 @@
   input.addEventListener("input", run);
 })();
 </script>
+<script>if("serviceWorker" in navigator&&location.protocol==="https:"){navigator.serviceWorker.register("/sw.js")}</script>
 </body>
 </html>
